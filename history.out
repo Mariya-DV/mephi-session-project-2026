@@ -1,0 +1,230 @@
+    1  sudo dnf install virtualbox-guest-additions
+    2  sudo reboot
+    3  sudo dnf install gcc make perl kernel-headers kernel-devel dkms
+    4  sudo mkdir -p /mnt/cd
+    5  sudo mount /dev/cdrom /mnt/cd
+    6  sudo reboot
+    7  sudo groupadd students
+    8  sudo useradd -u 1234 -m -s /bin/bash -g students user1
+    9  sudo chage -M 90 user1
+   10  id use1
+   11  id user1
+   12  chage -l user1
+   13  cat /ets/passwd > ~/passwd.out
+   14  cat /etc/passwd > ~/passwd.out
+   15  cat /etc/shadow > ~/shadow.out
+   16  sudo cat /etc/shadow > ~/shadow.out
+   17  cat /etc/group > ~/group.out
+   18  is -l ~/
+   19  ls -1 ~/
+   20  id user1
+   21  ps -eo uid,euid,pid,comm | awk '$1 != 0 && $2 == 0'
+   22  while true; do clear; ps -eo uid,euid,pid,comm | awk '$1 != 0 && $2 == 0'; sleep 1; done
+   23  ps -eo uid,euid,pid,comm | grep passwd
+   24  [200~ps -eo uid,euid,pid,comm | grep passwd
+   25  ~ps -eo uid,euid,pid,comm | grep passwd
+   26  ps -eo uid,euid,pid,comm | grep passwd
+   27  ps -eo pid,user,euser,ruser,comm | grep passwd
+   28  ps -eo uid,euid,pid,comm | awk '$1 != 0 && $2 == 0' > ~/privileged_processes.out
+   29  cat ~/privileged_processes.out
+   30  ps -eo ruid,euid,pid,comm | awk '$1 != 0 && $2 == 0'
+   31  ps -eo ruid,euid,pid,comm | awk '$1 != 0 && $2 == 0' > ~/privileged_processes.out
+   32  cat ~/privileged_processes.out
+   33  ps -eo ruid,euid,pid,comm | awk '$1 != 0 && $2 == 0' > ~/privileged_processes.out
+   34  cat ~/privileged_processes.out
+   35  find / f -type f -perm -4000 2>/dev/null
+   36  find / - type f -perm -4000 2>/dev/null > ~/suid_files.out
+   37  ps -eo uid,euid.pid,comm
+   38  ps -eo uid,euid,pid,comm
+   39  ps -eo uid,euid,pid,comm | awk `$1 !=0 && $2 -- 0`
+   40  ps -eo uid,euid,pid,comm | awk `$1 != 0 && $2 -- 0`
+   41  ps -eo uid,euid,pid,comm | awk '$1 != 0 && $2 ==  0'
+   42  passwd
+   43  sudo touch /root/secret.txt
+   44  echo "секретные данные" | sudo tee /root/secret.txt
+   45  sudo chmod 600 /root/secret.txt
+   46  cp /usr/bin/cat ~/my_cat
+   47  sudo chmod u+s ~/my_cat
+   48  ls -l ~/my_cat
+   49  ~/my_cat /root/secret.txt
+   50  getenforce
+   51  findmnt -o TARGET,OPTIONS /home
+   52  sudo setenforce 0
+   53  ~/my_cat /root/secret.txt
+   54  sudo chown root:root ~/my_cat
+   55  sudo chmod u+s ~/my_cat
+   56  ls -l ~/my_cat
+   57  ~/my_cat /root/secret.txt
+   58  sudo setenforce 1
+   59  stat ~/my_cat >> ~/stat.out
+   60  getcap ~/my_cat > ~/getcap.out
+   61  touch ~/testfile.txt
+   62  cp /usr/bin/chown ~/my_chown
+   63  sudo setcap cap_chown+ep ~/my_chown
+   64  getcap ~/my_chown
+   65  ~/my_chown root:root ~/testfile.txt
+   66  ls -l ~/testfile.txt
+   67  stat ~/my_chown >> ~/stat.out
+   68  getcap ~/my_chown >> ~/getcap.out
+   69  sudo visudo
+   70  sudo -l
+   71  sudo date
+   72  :wq
+   73  sudo -u user1 sudo date --set="2026-11-21 17:01:30"
+   74  sudo cp /etc/sudoers ~/sudoers.out
+   75  echo "MEPHI-2026-LAB-01"
+   76  ls -l
+   77  history > ~history.out
+   78  stat /home/user1 > ~/stat.out
+   79  stat ~/my_cat >> ~/stat.out
+   80  stat ~/my_chown >> ~/stat.out
+   81  ls -l ~/
+   82  cd ~
+   83  git init
+   84  git add mephi-screenshot.png history.out stat.out getcap.out passwd.out shadow.out group.out suid_files.out privileged_processes.out sudoers.out
+   85  history > ~/history.out
+   86  git add mephi-screenshot.png history.out stat.out getcap.out passwd.out shadow.out group.out suid_files.out privileged_processes.out sudoers.out
+   87  sudo chown user1:students ~/sudoers.out
+   88  git add mephi-screenshot.png history.out stat.out getcap.out passwd.out shadow.out group.out suid_files.out privileged_processes.out sudoers.out
+   89  git commit -m "Lab 1 artifacts"
+   90  git remote add origin https://github.com/Mariya-DV/mephi-linux-security-2026.git
+   91  git push -u origin main
+   92  git config --global user.name "Mariya-DV"
+   93  git config --global user.email "Mar.Vitta.d@gmail.com"
+   94  git commit -m "Lab 1 artifacts"
+   95  git branch
+   96  git branch -M main
+   97  git push -u origin main
+   98  git pull origin main --allow-unrelated-histories
+   99  git pull origin main --allow-unrelated-histories --no-rebase
+  100  git push -u origin main
+  101  git status
+  102  mv ~history.out ~/history.out
+  103  find / -name "stat.out" -o -name "getcap.out" -o -name "mephi-screenshot.png" -o -name "suid_files.out" 2>/dev/null
+  104  git ls-files
+  105  ls -l ~/sudoers.out
+  106  git add 
+  107  git add .
+  108  git status
+  109  git commit -m "Add all lab artifacts: screenshots and analysis files"
+  110  git push
+  111  git status
+  112  git push --set-upstream origin main
+  113  git rm -r --cached .cache .config Local "Рабочий стол" .bash_history .bash_logout .bash_profile .bashrc .gitconfig .gtkrc-2.0 .gtkrc-2.0-kde4 .vboxclient-*
+  114  git rm -r --cached .cache .config .local "Рабочий стол" .bash_history .bash_logout .bash_profile .bashrc .gitconfig .gtkrc-2.0 .gtkrc-2.0-kde4 .vboxclient-*
+  115  for f in .cache .config .local .bash_history .bash_logout .bash_profile .bashrc .gitconfig .gtkrc-2.0 .gtkrc-2.0-kde4; do git rm -r --cached "$f" 2>/dev/null; done
+  116  git rm -r --cached "Рабочий стол" 2>/dev/null
+  117  git rm --cached .vboxclient-* 2>/dev/null
+  118  echo -e ".cache\n.config\n.local\nРабочий стол\n.bash_history\n.bash_logout\n.bash_profile\n.bashrc\n.gitconfig\n.gtkrc-2.0\n.gtkrc-2.0-kde4\n.vboxclient-*" >> .gitignore
+  119  git add .gitignore
+  120  git commit -m "Cleanup: remove env artifacts and add .gitignore"
+  121  git push
+  122  git add README.md
+  123  git commit -m "Add description table to README"
+  124  git push
+  125  git add README.md
+  126  git commit -m "Add description table to README"
+  127  git push
+  128  nmcli device status
+  129  nmcli con mod eth0 ipv4.method auto
+  130  nmcli con mod eth0s3 ipv4.method auto
+  131  nmcli con mod enp0s3 ipv4.method auto
+  132  nmcli con up enp0s3
+  133  ip addr show enp0s3
+  134  nmcli con show enp0s3 | grep ipv4
+  135  su -
+  136  ping -c 4 8.8.8.8 > ~/ping.out
+  137  cat ~/ping.out
+  138  dnf update -y
+  139  sudi dnf update -y
+  140  sudo dnf update -y
+  141  dnf install -y nginf libcap-ng-utils
+  142  sudo dnf install -y nginf libcap-ng-utils
+  143  sudo dnf install -y nginx libcap-ng-utils
+  144  sudo dnf install -y dnf-plugins-core
+  145  sudo dnf download tcpdump --destdir /tmp
+  146  sudo rpm -ivh /tmp/tcpdump-*.rpm
+  147  uname -m
+  148  rm /tmp/tcpdump-*.rpm
+  149  sudo rm -f /tmp/tcpdump-*.rpm
+  150  sudo dnf download tcpdump --destdir /tmp --archlist x86_64
+  151  ls /tmp/tcpdump*
+  152  sudo rpm -ivh /tmp/tcpdump-*.rpm
+  153  rpm -q tcpdump
+  154  tcpdump --version
+  155  sudo dnf history > ~/dnf.out
+  156  sudo tee /mephi-web/index.html > /del/null <<`EO`
+  157  sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  158  <!DOCTYPE html>
+  159  <html lang="ru">
+  160  <head><meta charset="utf-8"><title>МИФИ-2026</title></head>
+  161  <body><h1>Курсовая работа МИФИ-2026</h1>
+  162  <p>Сервер: mephi-2026.domain.local</p><body></html>
+  163  EOF
+  164  sudo restorecon -Rv /mephi-web
+  165  ls -Z /mephi-web
+  166  grep -R "root\|listen" /etc/nginx.conf /etc/nginx/conf.d/ 2>/dev/null
+  167  sudo nano /etc/nginx/nginx.conf
+  168  exit
+  169  end
+  170  sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  171  <!DOCTYPE html>
+  172  <html lang="ru">
+  173  <head><meta charset="utf-8"><title>МИФИ-2026</title></head>
+  174  <body><h1>Курсовая работа МИФИ-2026</h1>
+  175  <p>Сервер: mephi-2026.domain.local</p><body></html>
+  176  EOF
+  177  sudo restorecon -Rv /mephi-web
+  178  ls -Z /mephi-web
+  179  grep -R "root\|listen" /etc/nginx.conf /etc/nginx/conf.d/ 2>/dev/null
+  180  sudo nano /etc/nginx/nginx.conf
+  181  exit
+  182  end
+  183  sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  184  <!DOCTYPE html>
+  185  <html lang="ru">
+  186  <head><meta charset="utf-8"><title>МИФИ-2026</title></head>
+  187  <body><h1>Курсовая работа МИФИ-2026</h1>
+  188  <p>Сервер: mephi-2026.domain.local</p><body></html>
+  189  EOF
+  190  sudo restorecon -Rv /mephi-web
+  191  ls -Z /mephi-web
+  192  grep -R "root\|listen" /etc/nginx.conf /etc/nginx/conf.d/ 2>/dev/null
+  193  sudo nano /etc/nginx/nginx.conf
+  194  [200~sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  195  <!DOCTYPE html>
+  196  <html lang="ru">
+  197  [200~sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  198  <!DOCTYPE html>
+  199  <html lang="ru">
+  200  sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  201  <!DOCTYPE html>
+  202  <html lang="ru">
+  203  sudo tee /mephi-web/index.html > /del/null <<`EOF`
+  204  <!DOCTYPE html>
+  205  <html lang="ru">
+  206  <head><meta charset="utf-8"><title>МИФИ-2026</title></head>
+  207  <body><h1>Лабораторная работа МИФИ-2026</h1>
+  208  <p>Сервер: mephi-2026.domain.local</p></body></html>
+  209  EOF
+  210  sudo restorecon -Rv /mephi-web
+  211  ls -Z /mephi-web
+  212  grep -R "root\|listen" /etc/nginx/nginx.conf /etc/nginx/conf.d/ 2>/dev/null
+  213  sudo nano /etc/nginx/nginx.conf
+  214  printf '<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="utf-8"><title>МИФИ-2026</title></head>\n<body><h1>Лабораторная работа МИФИ-2026</h1>\n<p>Сервер: mephi-2026.domain.local</p></body></html>\n' | sudo tee /mephi-web/index.html > /dev/null
+  215  cat /mephi-web/index.html
+  216  sudo restorecon -Rv /mephi-web
+  217  ls -Z /mephi-web
+  218  grep -R "root\|listen" /etc/nginx/nginx.conf /etc/nginx/conf.d/ 2>/dev/null
+  219  sudo nano /etc/nginx/nginx.conf
+  220  [200~sudo nginx -t
+  221  sudo systemctl restart nginx
+  222  sudo nginx -t
+  223  sudo systemctl restart nginx
+  224  curl http://localhost/
+  225  sudo reboot
+  226  exit
+  227  sudo chage -M 90 user1 user2 user3 curator1 curator2
+  228  chage -l user1
+  229  sudo nano /etc/security/pwquality.conf
+  230  history > ~/history.out

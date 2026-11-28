@@ -1,0 +1,8 @@
+Иденти | Командная строка                                          | Дата и время     | Действия       | Изменен
+----------------------------------------------------------------------------------------------------------------
+     6 | install -y nginx libcap-ng-utils                          | 2026-11-21 18:33 | Install        |    5 EE
+     5 | update -y                                                 | 2026-11-21 18:24 | I, O, U        |  416 EE
+     4 | install gcc make perl kernel-headers kernel-devel dkms    | 2026-11-20 20:29 | I, U           |  158  <
+     3 | autoremove -y --setopt=metadata_expire=-1                 | 2026-11-20 17:37 | Removed        |    1 ><
+     2 | remove -y --setopt=metadata_expire=-1 open-vm-tools spice | 2026-11-20 17:36 | Removed        |    2 >E
+     1 |                                                           | 2026-11-20 16:17 | Install        | 1848 EE

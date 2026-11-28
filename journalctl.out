@@ -1,0 +1,4 @@
+ноя 28 14:49:41 mephi-2026.domain.local systemd[1]: Starting nginx.service - The nginx HTTP and reverse proxy server...
+ноя 28 14:49:42 mephi-2026.domain.local nginx[758]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+ноя 28 14:49:42 mephi-2026.domain.local nginx[758]: nginx: configuration file /etc/nginx/nginx.conf test is successful
+ноя 28 14:49:42 mephi-2026.domain.local systemd[1]: Started nginx.service - The nginx HTTP and reverse proxy server.
